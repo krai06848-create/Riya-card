@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Riya ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+}
+
+/* Lock Screen */
+#lockScreen {
+    text-align: center;
+    padding: 30px;
+}
+
+#lockScreen input {
+    padding: 12px;
+    border-radius: 25px;
+    border: none;
+    width: 220px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+#lockScreen button {
+    margin-top: 15px;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 25px;
+    background: #ffe066;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Card */
+.card {
+    display: none;
+    width: 92%;
+    max-width: 360px;
+    background: rgba(255,255,255,0.18);
+    backdrop-filter: blur(14px);
+    border-radius: 24px;
+    padding: 22px;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 18px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+.name {
+    color: #ffe066;
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+#countdown {
+    margin: 12px 0;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 30px;
+    background: #ffe066;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    font-size: 18px;
+    animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- LOCK SCREEN -->
+<div id="lockScreen">
+    <h1>🔐 Private Card</h1>
+    <p>Only for someone special ❤️</p>
+    <input type="password" id="password" placeholder="Enter password">
+    <br>
+    <button onclick="unlock()">Unlock 💖</button>
+    <p id="error"></p>
+</div>
+
+<!-- CARD -->
+<div class="card" id="card">
+    <img src="photo.jpg" alt="Us Together ❤️">
+    <h1>Happy New Year</h1>
+    <div class="name">Riya Bohora</div>
+
+    <p>
+        Every year with you gets better,  
+        and I can't wait to see what 2026 brings.
+    </p>
+
+    <div id="countdown"></div>
+
+    <button onclick="startLove()">Feel the Love 💕</button>
+</div>
+
+<script>
+const correctPassword = "riya2026";
+
+function unlock() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+        document.getElementById("lockScreen").style.display = "none";
+        document.getElementById("card").style.display = "block";
+        document.getElementById("music").play();
+        startCountdown();
+    } else {
+        document.getElementById("error").textContent = "Wrong password 💔";
+    }
+}
+
+function startCountdown() {
+    const newYear = new Date("Jan 1, 2026 00:00:00").getTime();
+    setInterval(() => {
+        const now = new Date().getTime();
+        const d = newYear - now;
+
+        const days = Math.floor(d / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((d / (1000 * 60 * 60)) % 24);
+        const mins = Math.floor((d / (1000 * 60)) % 60);
+        const secs = Math.floor((d / 1000) % 60);
+
+        document.getElementById("countdown").innerHTML =
+            `⏳ ${days}d ${hours}h ${mins}m ${secs}s until 2026`;
+    }, 1000);
+}
+
+function startLove() {
+    for (let i = 0; i < 25; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-20px";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+</script>
+
+</body>
+</html>
+photo.jpg
